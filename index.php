@@ -1817,6 +1817,15 @@
         location: document.getElementById('post-location').value.trim(),
         image: document.getElementById('post-image-data').value || ''
       };
+            fetch('save_post.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(postData)
+      })
+      .then(res => res.json())
+      .then(response => console.log('MySQL Response:', response))
+      .catch(err => console.error('MySQL Error:', err));
+
       if (postId) {
         const idx = db.posts.findIndex(p => p.id === postId && p.tutorId === tutor.id);
         if (idx !== -1) db.posts[idx] = { ...db.posts[idx], ...postData };
