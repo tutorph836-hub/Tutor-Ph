@@ -949,6 +949,12 @@
         password: document.getElementById('stu-password').value
       };
       db.users.push(newUser);
+            fetch('api.php?action=register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newUser)
+      }).catch(err => console.error('MySQL Register Error:', err));
+
       saveDB(db);
       setCurrentUser(newUser.id);
       activeDashboardTab = 'main';
@@ -994,6 +1000,13 @@
       };
       pendingSignupTutorAvatar = '';
       db.users.push(newTutor);
+                 fetch('api.php?action=register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newTutor)
+      }).catch(err => console.error('MySQL Register Error:', err));
+
+
       saveDB(db);
       setCurrentUser(newTutor.id);
       activeDashboardTab = 'main';
@@ -1990,6 +2003,16 @@
       e.preventDefault();
       const reporter = getCurrentUser();
       if (!reporter) return;
+           fetch('api.php?action=report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          reportedUserName: document.getElementById('report-target-name').textContent,
+          reason: document.getElementById('report-reason').value,
+          details: document.getElementById('report-details').value.trim()
+        })
+      }).catch(err => console.error('MySQL Report Error:', err));
+
       const db = getDB();
       db.reports.unshift({
         id: 'rep_' + Date.now(),
